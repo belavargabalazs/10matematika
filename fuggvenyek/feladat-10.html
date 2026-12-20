@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Összefoglalás – Feladat – 10. feladat – Négyzet és abszolút érték: x² − 4|x| + 3</title>
+<style>
+:root{--blue:#1F5FA8;--ink:#1d2433;--muted:#5b6475;--bg:#f3f5f9;--card:#fff;--line:#dde3ec}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Calibri,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--blue);color:#fff;padding:10px 18px}
+header .k{font-size:12px;opacity:.85;letter-spacing:.3px}
+header h1{margin:2px 0 0;font-size:19px;font-weight:600}
+.wrap{display:flex;gap:14px;padding:14px;align-items:flex-start;flex-wrap:wrap}
+.main{flex:1 1 640px;max-width:760px;background:var(--card);border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:10px}
+canvas{width:100%;height:auto;display:block;border-radius:6px;border:1px solid #cfd9e6}
+.ctl{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+button{border:1px solid #c8d2e0;background:#fff;border-radius:6px;padding:6px 12px;font-size:14px;cursor:pointer}
+button.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:disabled{opacity:.45;cursor:default}
+select{padding:5px;border-radius:6px;border:1px solid #c8d2e0}
+label.opt{font-size:13px;color:var(--muted)}
+.bar{display:flex;gap:3px;margin-top:20px}
+.bar div{position:relative}.bar div span{position:absolute;top:-16px;left:0;font-size:11px;font-weight:700;color:#D4780B;white-space:nowrap}
+.bar div.ps{margin-left:8px}
+ul.nb li.ph{font-family:"Segoe UI",Calibri,Arial,sans-serif;font-size:12px;font-weight:700;color:#D4780B;border-bottom:2px solid #f3d9b5;padding-top:8px;text-transform:none}
+.bar div{flex:1;height:6px;border-radius:3px;background:#d5dde8;cursor:pointer}
+.bar div.done{background:#8fb0d8}.bar div.cur{background:var(--blue)}
+.cap{margin-top:8px;background:#eaf2fb;border-left:4px solid var(--blue);border-radius:6px;padding:9px 12px;min-height:58px}
+.cap .n{font-size:11px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+.cap .t{font-size:15px;margin-top:3px;line-height:1.45}
+.cap .t .q{display:block;margin-top:2px}.cap .t .q b{color:#1F5FA8}
+.side{flex:0 1 330px;min-width:280px;background:var(--card);border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:12px 14px}
+.side h3{margin:0 0 6px;font-size:14px;color:var(--blue)}
+.task{background:#fff8ec;border-left:4px solid #D4780B;border-radius:6px;padding:8px 10px;font-size:14px;line-height:1.45;margin-bottom:12px}
+table{border-collapse:collapse;font-size:13px;margin:4px 0 10px}
+th,td{border:1px solid #c8d2e0;padding:3px 7px;text-align:center;min-width:26px}
+th{background:#eaf2fb}
+td.h{background:#fff}td.empty{color:transparent}
+ul.nb{list-style:none;margin:0;padding:0;font-family:"Segoe Print","Comic Sans MS","Bradley Hand",cursive;font-size:14px;color:#24407a}
+ul.nb li{border-bottom:1px solid #e3ebf6;padding:4px 2px;line-height:1.45}
+ul.nb li.ok{color:#1d6b3c;font-weight:700}
+.legend{font-size:12px;color:var(--muted);margin-top:10px}
+html,body{height:100%}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{padding:6px 16px;flex:0 0 auto}
+header h1{font-size:17px}
+.wrap{flex:1 1 auto;min-height:0;display:flex;gap:12px;padding:10px;align-items:stretch;flex-wrap:nowrap}
+.main{flex:0 1 auto;max-width:none;display:flex;flex-direction:column;min-height:0;padding:8px}
+canvas{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 150px);align-self:center}
+.side{flex:1 1 360px;min-width:300px;overflow-y:auto;min-height:0}
+.side .cap{margin:0 0 12px}
+.cap .t{font-size:15px}
+@media (max-width:900px){body{overflow:auto;height:auto}.wrap{flex-wrap:wrap}.side{overflow:visible}canvas{max-height:none}}
+.rad{white-space:nowrap}ul.nb li .rr{line-height:1.12}.rr{display:inline-block;line-height:.9;border-top:1.3px solid currentColor;padding:0 1px;margin-left:-.06em}
+.ktw{overflow-x:auto;margin:6px 0 2px}
+table.ktab{border-collapse:separate;border-spacing:2px;font-size:12.5px;line-height:1.3}
+table.ktab th{background:#a8e0f7;font-weight:normal;padding:3px 6px;text-align:center}
+table.ktab td{background:#cdeefa;padding:3px 6px;text-align:center;font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:13.5px;white-space:nowrap}
+table.ktab td.l{text-align:left}
+table.ktab td[data-k]{background:#fbcf87;min-width:26px}
+table.ktab td.lt[data-k]{background:#cdeefa}
+table.ktab td.done{background:#fff3dc;color:#14532d;font-weight:600}
+table.ktab td.mk{background:#bfe8c9 !important;box-shadow:inset 0 0 0 2px #2E8B57;font-weight:700}
+table.ktab td.nw{outline:3px solid #2E8B57;outline-offset:-1px}
+
+/* matematikai szedés: gyök, tört, index */
+.rad{position:relative;display:inline-block;padding-left:.5em;white-space:nowrap;line-height:1.1;vertical-align:baseline}
+.rad>.rs{position:absolute;left:0;top:0;width:.52em;height:100%;overflow:visible}
+.rs path{fill:none;stroke:currentColor;stroke-width:1.25px;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.rad>.rr{display:inline-block;border-top:1.25px solid currentColor;padding:.1em .08em 0 .04em;line-height:1.1;margin-left:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.15;margin:0 .12em}
+.fr>.fn{border-bottom:1.2px solid currentColor;padding:0 .2em .06em}
+.fr>.fd{padding:.06em .2em 0}
+.nb li .fr,.cap .fr,.task .fr{font-size:.82em}
+</style>
+</head>
+<body>
+<header><div class="k">Matematika 10. · Összefoglalás – Függvények</div><h1>10. feladat – Négyzet és abszolút érték: x² − 4|x| + 3</h1></header>
+<div class="wrap">
+ <div class="main">
+  <canvas id="cv" width="760" height="600"></canvas>
+  <div class="ctl">
+   <button class="pri" id="play">▶ Lejátszás</button>
+   <button id="prev">⏮ Előző</button>
+   <button id="next">Következő ⏭</button>
+   <button id="again">↺ Újra</button>
+   <label class="opt"><input type="checkbox" id="cont" checked> folyamatosan</label>
+   <label class="opt">Sebesség <select id="spd"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+  </div>
+  <div class="bar" id="bar"></div>
+ </div>
+ <div class="side">
+  <div class="cap"><div class="n" id="capn"></div><div class="t" id="capt"></div></div>
+  <h3>Feladat</h3>
+  <div class="task">Adott az f: [−3; 5] → R, f(x) = x² − 4|x| + 3 függvény.<br>a) Ábrázolja az f függvényt függvénytranszformációk segítségével!<br>b) Adja meg az f zérushelyeit és értékkészletét!<br>c) A k valós paraméter értékétől függően hány közös pontja van az f grafikonjának és az y = k egyenletű vízszintes egyenesnek?</div>
+  <div id="tbls"></div>
+  <h3 id="nbh">A füzetbe</h3>
+  <ul class="nb" id="nb"></ul>
+  <div class="legend">Az animáció lépésenként mutatja be a megoldást és azt, hogyan dolgozzon a füzetében. A lépések a sávra kattintva is választhatók.</div>
+ </div>
+</div>
+<script>
+const SPEC={"steps": [{"c": "<span class=\"q\"><b>Mi történik?</b> Az f: [−3; 5] → R, f(x) = x² − 4|x| + 3 függvényt ábrázoljuk.</span><span class=\"q\"><b>Miért?</b> Az |x| miatt két esetet kell vizsgálni: x ≥ 0 és x < 0.</span><span class=\"q\"><b>Hogyan?</b> Írja fel a füzetébe: „a)”.</span>", "o": [{"k": "part", "l": "a) feladat", "s": "a)", "t": "ábrázolás esetszétválasztással", "first": true}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> Első eset: x ≥ 0.</span><span class=\"q\"><b>Miért?</b> Ekkor |x| = x, így −4|x| = −4x.</span><span class=\"q\"><b>Hogyan?</b> Írja fel, és hozza csúcsformára!</span>", "o": [{"k": "note", "t": "x ∈ [0; 5]: |x| = x", "ok": false}, {"k": "note", "t": "f(x) = x² − 4x + 3 = (x − 2)² − 4 + 3", "ok": false}, {"k": "note", "t": "f(x) = (x − 2)² − 1", "ok": true}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> Második eset: x < 0.</span><span class=\"q\"><b>Miért?</b> Ekkor |x| = −x, így −4|x| = +4x.</span><span class=\"q\"><b>Hogyan?</b> Ezt az ágat is hozza csúcsformára!</span>", "o": [{"k": "note", "t": "x ∈ [−3; 0[: |x| = −x", "ok": false}, {"k": "note", "t": "f(x) = x² + 4x + 3 = (x + 2)² − 4 + 3", "ok": false}, {"k": "note", "t": "f(x) = (x + 2)² − 1", "ok": true}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> Nevezetes pontok.</span><span class=\"q\"><b>Miért?</b> A végpontokat, a töréspontot és a két tengelypontot számoljuk ki.</span><span class=\"q\"><b>Hogyan?</b> Töltse ki az értéktáblázatot!</span>", "o": [{"k": "tbl", "id": "f", "r": [["x", "−3", "−2", "0", "2", "5"], ["f(x)", "0", "−1", "3", "−1", "8"]]}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> Koordináta-rendszert rajzol.</span><span class=\"q\"><b>Miért?</b> x-ben −3-tól 5-ig, y-ban −1-től 8-ig kell hely.</span><span class=\"q\"><b>Hogyan?</b> Az egység legyen 1 négyzet.</span>", "o": [{"k": "axes", "x": [-4, 6], "y": [-2, 9], "xs": 1, "ys": 1, "sq": 2, "xl": "x", "yl": "y"}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> A jobb ág: (x − 2)² − 1.</span><span class=\"q\"><b>Miért?</b> Az alapparabolát 2-vel jobbra és 1-gyel lefelé toljuk.</span><span class=\"q\"><b>Hogyan?</b> Halványan rajzolja meg; ebből csak az x ≥ 0 rész kell.</span>", "o": [{"k": "fn", "f": "(x-2)**2-1", "c": "#999", "ghost": true, "dur": 1.8, "d": [-0.6, 5.2]}, {"k": "pt", "p": [2, -1], "c": "#C0392B", "open": false, "t": "(2; −1)", "dx": 12, "dy": 16}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> A bal ág: (x + 2)² − 1.</span><span class=\"q\"><b>Miért?</b> Az alapparabolát 2-vel balra és 1-gyel lefelé toljuk.</span><span class=\"q\"><b>Hogyan?</b> Ebből csak az x < 0 rész kell.</span>", "o": [{"k": "fn", "f": "(x+2)**2-1", "c": "#999", "ghost": true, "dur": 1.8, "d": [-3.6, 0.6]}, {"k": "pt", "p": [-2, -1], "c": "#C0392B", "open": false, "t": "(−2; −1)", "dx": -12, "dy": 16}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> Megrajzolja f grafikonját.</span><span class=\"q\"><b>Miért?</b> A két parabolaív a (0; 3) töréspontban találkozik.</span><span class=\"q\"><b>Hogyan?</b> A végpontok tömör pöttyök, mert az intervallum zárt.</span>", "o": [{"k": "fn", "f": "x**2-4*abs(x)+3", "c": "#C0392B", "l": "f", "lp": [4.3, 6.6], "d": [-3, 5], "e": ["c", "c"]}, {"k": "pt", "p": [0, 3], "c": "#C0392B", "open": false, "t": "(0; 3)", "dx": 12, "dy": -12}, {"k": "pt", "p": [-3, 0], "c": "#C0392B", "open": false, "t": "(−3; 0)", "dx": -10, "dy": -14}, {"k": "pt", "p": [5, 8], "c": "#C0392B", "open": false, "t": "(5; 8)", "dx": -12, "dy": -6}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> Szimmetria.</span><span class=\"q\"><b>Miért?</b> x² = |x|², ezért f(−x) = f(x): a [−3; 3] szakaszon a grafikon szimmetrikus az y tengelyre.</span><span class=\"q\"><b>Hogyan?</b> Ezzel ellenőrizheti a rajzot.</span>", "o": [{"k": "note", "t": "f(−x) = f(x) → a grafikon szimmetrikus az y tengelyre", "ok": false}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> Következik a b) rész: zérushelyek és értékkészlet.</span><span class=\"q\"><b>Miért?</b> Zérushely: f(x) = 0, ágonként.</span><span class=\"q\"><b>Hogyan?</b> Írja fel: „b)”.</span>", "o": [{"k": "part", "l": "b) feladat", "s": "b)", "t": "zérushelyek, értékkészlet", "first": false}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> Zérushelyek a jobb ágon.</span><span class=\"q\"><b>Miért?</b> (x − 2)² − 1 = 0 → (x − 2)² = 1.</span><span class=\"q\"><b>Hogyan?</b> Két eset: x − 2 = 1 vagy x − 2 = −1.</span>", "o": [{"k": "note", "t": "x ≥ 0: (x − 2)² = 1 → x = 3 vagy x = 1", "ok": false}, {"k": "note", "t": "mindkettő ≥ 0 ✓", "ok": false}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> Zérushelyek a bal ágon.</span><span class=\"q\"><b>Miért?</b> (x + 2)² − 1 = 0 → (x + 2)² = 1.</span><span class=\"q\"><b>Hogyan?</b> x + 2 = 1 vagy x + 2 = −1.</span>", "o": [{"k": "note", "t": "x < 0: (x + 2)² = 1 → x = −1 vagy x = −3", "ok": false}, {"k": "note", "t": "mindkettő a [−3; 0[ intervallumban ✓", "ok": false}, {"k": "note", "t": "zérushelyek: −3; −1; 1; 3", "ok": true}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> Bejelöli a grafikonon.</span><span class=\"q\"><b>Miért?</b> A négy zérushely a grafikon és az x tengely közös pontja.</span><span class=\"q\"><b>Hogyan?</b> Ellenőrizze a rajzon!</span>", "o": [{"k": "axes", "x": [-4, 6], "y": [-2, 9], "xs": 1, "ys": 1, "sq": 2, "xl": "x", "yl": "y", "inst": true}, {"k": "fn", "f": "x**2-4*abs(x)+3", "c": "#C0392B", "l": "f", "lp": [4.3, 6.6], "d": [-3, 5], "e": ["c", "c"], "dur": 1}, {"k": "pts", "p": [[-3, 0], [-1, 0], [1, 0], [3, 0]], "c": "#2E8B57", "g": true, "open": false, "l": ["−3", "−1", "1", "3"]}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> Értékkészlet.</span><span class=\"q\"><b>Miért?</b> A legkisebb érték −1 (x = ±2), a legnagyobb 8 (x = 5); közöttük minden értéket felvesz.</span><span class=\"q\"><b>Hogyan?</b> A grafikon „árnyéka” az y tengelyen.</span>", "o": [{"k": "yr", "a": -1, "b": 8, "c": "#2E8B57", "oa": false, "ob": false, "t": "[−1; 8]", "off": 8}, {"k": "note", "t": "ÉK: [−1; 8]", "ok": true}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> Következik a c) rész: közös pontok az y = k egyenessel.</span><span class=\"q\"><b>Miért?</b> A vízszintes egyenest alulról felfelé toljuk.</span><span class=\"q\"><b>Hogyan?</b> Írja fel: „c)”.</span>", "o": [{"k": "part", "l": "c) feladat", "s": "c)", "t": "hány közös pontja van a grafikonnak az y = k egyenessel?", "first": false}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> Kritikus magasságok.</span><span class=\"q\"><b>Miért?</b> Csak ott változhat a metszéspontok száma, ahol az egyenes nevezetes ponton megy át.</span><span class=\"q\"><b>Hogyan?</b> Írja fel őket!</span>", "o": [{"k": "note", "t": "kritikus: −1 (minimumok), 0 (bal végpont), 3 (töréspont), 8 (jobb végpont)", "ok": false}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> Újra felrajzolja a grafikont.</span><span class=\"q\"><b>Miért?</b> Ezen toljuk majd a vízszintes egyenest.</span>", "o": [{"k": "axes", "x": [-4, 6], "y": [-2, 9], "xs": 1, "ys": 1, "sq": 2, "xl": "x", "yl": "y", "inst": true}, {"k": "fn", "f": "x**2-4*abs(x)+3", "c": "#C0392B", "l": "f", "lp": [4.3, 6.6], "d": [-3, 5], "e": ["c", "c"], "dur": 1}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> k < −1, illetve k = −1.</span><span class=\"q\"><b>Miért?</b> A minimum alatt nincs közös pont; pontosan a minimum magasságában a két tengelypont.</span>", "o": [{"k": "seg", "a": [-4, -1.5], "b": [6, -1.5], "c": "#888888", "dash": true, "w": 2}, {"k": "lbl", "p": [-3.95, -1.28], "t": "k = −1,5", "c": "#888888", "a": "left", "s": 12}, {"k": "seg", "a": [-4, -1], "b": [6, -1], "c": "#7b2cbf", "dash": true, "w": 2}, {"k": "lbl", "p": [-3.95, -0.78], "t": "k = −1", "c": "#7b2cbf", "a": "left", "s": 12}, {"k": "note", "t": "k < −1: 0 közös pont", "ok": false}, {"k": "note", "t": "k = −1: 2 (x = −2 és x = 2)", "ok": false}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> −1 < k ≤ 0.</span><span class=\"q\"><b>Miért?</b> Mindkét „völgyet” kétszer metszi. k = 0-nál a bal végpont (−3; 0) is a grafikonhoz tartozik.</span>", "o": [{"k": "seg", "a": [-4, -0.5], "b": [6, -0.5], "c": "#1F5FA8", "dash": true, "w": 2}, {"k": "lbl", "p": [-3.95, -0.28], "t": "k = −0,5", "c": "#1F5FA8", "a": "left", "s": 12}, {"k": "note", "t": "−1 < k ≤ 0: 4 közös pont", "ok": false}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> 0 < k < 3.</span><span class=\"q\"><b>Miért?</b> A bal végpont már alatta van: a bal ágat egyszer, a jobb völgyet kétszer metszi.</span>", "o": [{"k": "seg", "a": [-4, 1.5], "b": [6, 1.5], "c": "#2E8B57", "dash": true, "w": 2}, {"k": "lbl", "p": [-3.95, 1.72], "t": "k = 1,5", "c": "#2E8B57", "a": "left", "s": 12}, {"k": "note", "t": "0 < k < 3: 3 közös pont", "ok": false}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> k = 3.</span><span class=\"q\"><b>Miért?</b> A töréspont (0; 3) a két ág közös pontja – csak egynek számít! Mellette a jobb ágon x = 4.</span>", "o": [{"k": "seg", "a": [-4, 3], "b": [6, 3], "c": "#7b2cbf", "dash": true, "w": 2}, {"k": "lbl", "p": [-3.95, 3.22], "t": "k = 3", "c": "#7b2cbf", "a": "left", "s": 12}, {"k": "note", "t": "k = 3: 2 közös pont (x = 0 és x = 4)", "ok": false}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> 3 < k ≤ 8, illetve k > 8.</span><span class=\"q\"><b>Miért?</b> Már csak a jobb ág emelkedő részét metszi, egészen a (5; 8) végpontig; felette nincs közös pont.</span>", "o": [{"k": "seg", "a": [-4, 5.5], "b": [6, 5.5], "c": "#D4780B", "dash": true, "w": 2}, {"k": "lbl", "p": [-3.95, 5.72], "t": "k = 5,5", "c": "#D4780B", "a": "left", "s": 12}, {"k": "seg", "a": [-4, 8.6], "b": [6, 8.6], "c": "#888888", "dash": true, "w": 2}, {"k": "lbl", "p": [-3.95, 8.82], "t": "k = 8,6", "c": "#888888", "a": "left", "s": 12}, {"k": "note", "t": "3 < k ≤ 8: 1 közös pont", "ok": false}, {"k": "note", "t": "k > 8: 0 közös pont", "ok": false}]}, {"c": "<span class=\"q\"><b>Mi történik?</b> Összefoglalja az eredményt.</span><span class=\"q\"><b>Miért?</b> Táblázatba írva áttekinthető.</span><span class=\"q\"><b>Hogyan?</b> Írja fel keretezve!</span>", "o": [{"k": "note", "t": "k < −1: 0;  k = −1: 2;  −1 < k ≤ 0: 4;  0 < k < 3: 3", "ok": true}, {"k": "note", "t": "k = 3: 2;  3 < k ≤ 8: 1;  k > 8: 0", "ok": true}]}]};
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d'); const W=cv.width, H=cv.height;
+const HAND='"Segoe Print","Comic Sans MS","Bradley Hand",cursive';
+function F(src){ return new Function('x','with(Math){return ('+src+');}'); }
+function fmt(v){ if(Math.abs(v)<1e-9) v=0; let s=(Math.round(v*1000)/1000).toString(); return s.replace('.',',').replace('-','−'); }
+// ----- coordinate system -----
+let AX=null; // {x0,x1,y0,y1,xs,ys,sq,sqy,s,ox,oy}
+function setAxes(a){ const sq=a.sq||2, sqy=a.sqy||sq, xs=a.xs||1, ys=a.ys||1;
+  const cols=(a.x[1]-a.x[0])/xs*sq, rows=(a.y[1]-a.y[0])/ys*sqy; let s=Math.min((W-70)/cols,(H-60)/rows,30); s=Math.min(s,(H-40)/(rows+1.7),(W-60)/(cols+1.7));
+  const gw=cols*s, gh=rows*s; let left=(W-gw)/2, top=(H-gh)/2; top=Math.max(top,1.2*s+16); left=Math.min(left,W-gw-1.2*s-26);
+  AX={x0:a.x[0],x1:a.x[1],y0:a.y[0],y1:a.y[1],xs,ys,sq,sqy,s,px:s*sq/xs,py:s*sqy/ys,left,top,gw,gh,xl:a.xl!=null?a.xl:'x',yl:a.yl!=null?a.yl:'y',xlab:a.xlab,ylab:a.ylab,xt:a.xt||xs,yt:a.yt||ys};
+  AX.ox=left-AX.x0*AX.px; AX.oy=top+AX.y1*AX.py; AX.xu=AX.x0>0?(Math.floor(AX.x0/AX.xt+1e-9)+1)*AX.xt:AX.xt; AX.yu=AX.y0>0?(Math.floor(AX.y0/AX.yt+1e-9)+1)*AX.yt:AX.yt; if(AX.xu>AX.x1+1e-9) AX.xu=(AX.x0<=-AX.xt+1e-9)?-AX.xt:null; if(AX.yu>AX.y1+1e-9) AX.yu=(AX.y0<=-AX.yt+1e-9)?-AX.yt:null; AX.ax=Math.min(Math.max(AX.oy,AX.top),AX.top+AX.gh); AX.ay=Math.min(Math.max(AX.ox,AX.left),AX.left+AX.gw); }
+function X(x){return AX.ox+x*AX.px} function Y(y){return AX.oy-y*AX.py}
+function paper(){ ctx.fillStyle='#fdfdfb'; ctx.fillRect(0,0,W,H);
+  const s=AX?AX.s:20, gx=AX?AX.ox:0, gy=AX?AX.oy:0;
+  ctx.strokeStyle='#d6e3f2'; ctx.lineWidth=1; ctx.beginPath();
+  for(let x=gx%s;x<W;x+=s){ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,H);} for(let y=gy%s;y<H;y+=s){ctx.moveTo(0,y+.5);ctx.lineTo(W,y+.5);} ctx.stroke();
+  ctx.strokeStyle='#f2b8b8'; ctx.beginPath(); ctx.moveTo(28.5,0); ctx.lineTo(28.5,H); ctx.stroke(); }
+// ----- matematikai szöveg: gyök (√), tört (⦃számláló⦙nevező⦄), alsó index (⦗i⦘) -----
+function mParse(t){ t=String(t); let i=0;
+  function seq(stop){ const out=[]; let buf='';
+    const flush=()=>{ if(buf){ out.push({t:buf}); buf=''; } };
+    while(i<t.length){ const c=t[i];
+      if(stop&&stop.includes(c)) break;
+      if(c==='⦃'){ const s0=i; i++; const num=seq('⦙⦄'); if(t[i]!=='⦙'){ i=t.length; flush(); return out; } i++; const den=seq('⦄'); if(t[i]!=='⦄'){ flush(); out.push({f:[num,den]}); i=t.length; return out; } i++; flush(); out.push({f:[num,den]}); continue; }
+      if(c==='⦗'){ const e=t.indexOf('⦘',i+1); if(e<0){ i=t.length; break; } flush(); out.push({s:t.slice(i+1,e)}); i=e+1; continue; }
+      if(c==='√'){ let j=i+1;
+        if(t[j]==='('){ let d=0,k=j; for(;k<t.length;k++){ if(t[k]==='(') d++; else if(t[k]===')'){ d--; if(d===0) break; } }
+          if(k>=t.length){ i=t.length; break; } flush(); const sub=mParse(t.slice(j+1,k)); out.push({r:sub}); i=k+1; continue; }
+        const m=t.slice(j).match(/^(\d+(?:,\d+)?|[A-Za-zα-ω](?:[₀-₉ₐₑₒₓₕₖₗₘₙₚₛₜ]+|⦗[^⦘]*⦘)?)/);
+        if(m){ flush(); out.push({r:mParse(m[1])}); i=j+m[1].length; continue; } }
+      buf+=c; i++; }
+    flush(); return out; }
+  return seq(null); }
+function mHtml(ns){ return ns.map(n=>{
+  if(n.t!=null) return n.t;
+  if(n.s!=null) return `<sub>${n.s}</sub>`;
+  if(n.r) return `<span class="rad"><svg class="rs" viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0.4 11.2 L2.6 9.6 L5.6 19.2 L9.6 0.9 L10 0.9"/></svg><span class="rr">${mHtml(n.r)}</span></span>`;
+  if(n.f) return `<span class="fr"><span class="fn">${mHtml(n.f[0])}</span><span class="fd">${mHtml(n.f[1])}</span></span>`;
+  return ''; }).join(''); }
+function R(h){ h=String(h); if(!/[√⦃⦗]/.test(h)) return h;
+  // HTML-tagek érintetlenül maradnak, csak a szövegrészeket alakítjuk
+  return h.split(/(<\/?[a-zA-Z][^<>]*>)/).map(p=>/^<\/?[a-zA-Z]/.test(p)?p:mHtml(mParse(p))).join(''); }
+// --- vásznon ---
+function _fs(){ return parseFloat(ctx.font.match(/(\d+(?:\.\d+)?)px/)[1])||15; }
+function _setFs(fs){ ctx.font=ctx.font.replace(/(\d+(?:\.\d+)?)px/,fs+'px'); }
+function mBox(ns,fs){ // {w, a(ascent), d(descent)} a baseline 'middle'-höz képest
+  let w=0,a=fs*0.55,d=fs*0.45; const f0=ctx.font;
+  for(const n of ns){
+    if(n.t!=null){ _setFs(fs); w+=ctx.measureText(n.t).width; }
+    else if(n.s!=null){ _setFs(fs*0.7); w+=ctx.measureText(n.s).width+1; d=Math.max(d,fs*0.62); }
+    else if(n.r){ const b=mBox(n.r,fs); w+=fs*0.52+b.w+fs*0.12; a=Math.max(a,b.a+fs*0.16); d=Math.max(d,b.d+fs*0.04); }
+    else if(n.f){ const fs2=fs*0.78, b1=mBox(n.f[0],fs2), b2=mBox(n.f[1],fs2); w+=Math.max(b1.w,b2.w)+fs*0.3; a=Math.max(a,b1.a+b1.d+fs*0.12); d=Math.max(d,b2.a+b2.d+fs*0.12); } }
+  ctx.font=f0; return {w,a,d}; }
+function mDraw(ns,x,y,fs){ const f0=ctx.font; let cx=x;
+  for(const n of ns){
+    if(n.t!=null){ _setFs(fs); ctx.fillText(n.t,cx,y); cx+=ctx.measureText(n.t).width; }
+    else if(n.s!=null){ _setFs(fs*0.7); ctx.fillText(n.s,cx+0.5,y+fs*0.3); cx+=ctx.measureText(n.s).width+1; }
+    else if(n.r){ const b=mBox(n.r,fs), lw=Math.max(1.15,fs/13), top=y-b.a-fs*0.1, bot=y+b.d*0.95, sx=cx+fs*0.04, w0=fs*0.46;
+      ctx.save(); ctx.strokeStyle=ctx.fillStyle; ctx.lineWidth=lw; ctx.lineJoin='round'; ctx.lineCap='round'; ctx.beginPath();
+      ctx.moveTo(sx,y+fs*0.06); ctx.lineTo(sx+w0*0.22,y-fs*0.02); ctx.lineTo(sx+w0*0.55,bot); ctx.lineTo(sx+w0,top); ctx.lineTo(cx+fs*0.52+b.w+fs*0.08,top); ctx.stroke(); ctx.restore();
+      ctx.font=f0; mDraw(n.r,cx+fs*0.52,y,fs); cx+=fs*0.52+b.w+fs*0.12; }
+    else if(n.f){ const fs2=fs*0.78, b1=mBox(n.f[0],fs2), b2=mBox(n.f[1],fs2), w=Math.max(b1.w,b2.w)+fs*0.2, lw=Math.max(1,fs/16);
+      const bar=y-fs*0.04; ctx.save(); ctx.strokeStyle=ctx.fillStyle; ctx.lineWidth=lw; ctx.beginPath(); ctx.moveTo(cx+fs*0.05,bar); ctx.lineTo(cx+fs*0.05+w,bar); ctx.stroke(); ctx.restore();
+      ctx.font=f0; mDraw(n.f[0],cx+fs*0.05+(w-b1.w)/2,bar-b1.d-fs*0.08,fs2); ctx.font=f0; mDraw(n.f[1],cx+fs*0.05+(w-b2.w)/2,bar+b2.a+fs*0.1,fs2); cx+=w+fs*0.3; }
+    ctx.font=f0; }
+  ctx.font=f0; return cx-x; }
+function radW(t){ t=String(t); if(!/[√⦃⦗]/.test(t)) return ctx.measureText(t).width; return mBox(mParse(t),_fs()).w; }
+function radFill(t,x,y){ // a textAlign-t figyelembe veszi; textBaseline 'middle'
+  t=String(t); if(!/[√⦃⦗]/.test(t)){ ctx.fillText(t,x,y); return; }
+  const al=ctx.textAlign, fs=_fs(), ns=mParse(t), w=mBox(ns,fs).w; const cx=al==='center'?x-w/2:(al==='right'||al==='end'?x-w:x);
+  ctx.textAlign='left'; mDraw(ns,cx,y,fs); ctx.textAlign=al; }
+
+function hand(t,x,y,col,size,align,bg){ ctx.save(); ctx.font=(size||15)+'px '+HAND; ctx.textAlign=align||'center'; ctx.textBaseline='middle';
+  if(bg){ const w=radW(t); const ax=align==='left'?x:(align==='right'?x-w:x-w/2); ctx.fillStyle='rgba(253,253,251,.9)'; ctx.fillRect(ax-3,y-(size||15)*0.7,w+6,(size||15)*1.4); }
+  ctx.fillStyle=col||'#24407a'; radFill(t,x,y); ctx.restore(); }
+function pencil(x,y){ ctx.save(); ctx.translate(x,y); ctx.rotate(-0.6); ctx.fillStyle='#f4c542'; ctx.fillRect(0,-4,34,8); ctx.fillStyle='#e9a1a1'; ctx.fillRect(34,-4,7,8);
+  ctx.fillStyle='#e8cfa6'; ctx.beginPath(); ctx.moveTo(0,-4); ctx.lineTo(-9,0); ctx.lineTo(0,4); ctx.fill(); ctx.fillStyle='#333'; ctx.beginPath(); ctx.moveTo(-6,-1.4); ctx.lineTo(-9,0); ctx.lineTo(-6,1.4); ctx.fill(); ctx.restore(); }
+function arrowHead(x,y,ang,col,sz){ ctx.save(); ctx.fillStyle=col; ctx.translate(x,y); ctx.rotate(ang); ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(-sz,-sz*0.45); ctx.lineTo(-sz,sz*0.45); ctx.closePath(); ctx.fill(); ctx.restore(); }
+let tip=null, OLD=false;
+function line(x1,y1,x2,y2,p,col,lw,dash){ if(p<=0) return; const x=x1+(x2-x1)*p, y=y1+(y2-y1)*p; ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=lw||2; if(dash) ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x,y); ctx.stroke(); ctx.restore(); if(p<1) tip=[x,y]; }
+// ----- ops -----
+const OPS={
+ kt:{d:o=>o.d||1.0, draw(o,p,ctxs){ (ctxs.kt=ctxs.kt||[]).push([o,p,OLD]); }},
+ axes:{d:o=>o.inst?0.05:5.5, draw(o,p){ // phases: x axis 0-.25, y axis .25-.5, O+1 .5-.65, other ticks .65-1
+   const q=v=>Math.max(0,Math.min(1,v));
+   const yx=Math.min(Math.max(AX.oy,AX.top),AX.top+AX.gh), xy=Math.min(Math.max(AX.ox,AX.left),AX.left+AX.gw);
+   const xa=AX.left-AX.s*0.5, xb=AX.left+AX.gw+AX.s*1.2, ya=AX.top+AX.gh+AX.s*0.5, yb=AX.top-AX.s*1.2;
+   line(xa,yx,xb,yx,q(p/0.25),'#1d2433',2.2); if(p>=0.25){ arrowHead(xb,yx,0,'#1d2433',12); if(String(AX.xl).length>2) hand(AX.xl,xb-2,yx-16,'#1d2433',16,'right',true); else hand(AX.xl,xb-4,yx+18,'#1d2433',17); }
+   line(xy,ya,xy,yb,q((p-0.25)/0.25),'#1d2433',2.2); if(p>=0.5){ arrowHead(xy,yb,-Math.PI/2,'#1d2433',12); if(String(AX.yl).length>2){ ctx.save(); ctx.font='16px '+HAND; const yw=radW(String(AX.yl)); ctx.restore(); hand(AX.yl,Math.max(xy-10,yw+6),yb+6,'#1d2433',16,'right',true); } else hand(AX.yl,xy-16,yb+6,'#1d2433',17); }
+   if(AX.xlab&&p>=0.25) hand(AX.xlab,xb-6,yx+38,'#5b6475',13,'right');
+   if(AX.ylab&&p>=0.5) hand(AX.ylab,xy+10,yb-2,'#5b6475',13,'left');
+   const r=q((p-0.5)/0.15);
+   if(r>0){ ctx.globalAlpha=r; if(AX.x0<=0&&AX.x1>=0&&AX.y0<=0&&AX.y1>=0) hand('0',xy-11,yx+13,'#1d2433',14); else if(AX.x0<=0&&AX.x1>=0&&!AX.nox) hand('0',xy,yx+16,'#1d2433',13,'center',true); else if(AX.y0<=0&&AX.y1>=0&&!AX.noy) hand('0',xy-9,yx,'#1d2433',13,'right',true);
+     // unit marks highlighted
+     if(AX.xu!=null) tick(AX.xu,0,true); if(AX.yu!=null) tick(0,AX.yu,true); ctx.globalAlpha=1; }
+   const r2=q((p-0.65)/0.35); if(r2>0){ const xsn=[],ysn=[]; for(let v=Math.ceil(AX.x0/AX.xt)*AX.xt;v<=AX.x1+1e-9;v+=AX.xt) if(Math.abs(v)>1e-9&&Math.abs(v-AX.xu)>1e-9&&!(AX.x0>0&&Math.abs(v-AX.x0)<1e-9)) xsn.push(v);
+     for(let v=Math.ceil(AX.y0/AX.yt)*AX.yt;v<=AX.y1+1e-9;v+=AX.yt) if(Math.abs(v)>1e-9&&Math.abs(v-AX.yu)>1e-9&&!(AX.y0>0&&Math.abs(v-AX.y0)<1e-9)) ysn.push(v);
+     const all=xsn.map(v=>[v,0]).concat(ysn.map(v=>[0,v])); const n=Math.floor(all.length*r2); for(let i=0;i<n;i++) tick(all[i][0],all[i][1],false); }
+   if(p<0.25) tip=[xa+(xb-xa)*q(p/0.25),yx]; else if(p<0.5) tip=[xy,ya+(yb-ya)*q((p-0.25)/0.25)]; }},
+ tbl:{d:o=>0.45*(o.r[0].length-1-(o.from||0))+0.4, draw(o,p,ctxs){ if(o.id){ for(let j=ctxs.tables.length-1;j>=0;j--) if(ctxs.tables[j][0].id===o.id) ctxs.tables.splice(j,1); } ctxs.tables.push([o,p]); }},
+ pts:{d:o=>0.75*o.p.length, draw(o,p){ const n=o.p.length; const col=o.c||'#C0392B';
+   for(let i=0;i<n;i++){ const pi=Math.max(0,Math.min(1,p*n-i)); if(pi<=0) break; const [x,y]=o.p[i];
+     if(o.g!==false&&!OLD){ ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle='rgba(31,95,168,.55)'; ctx.lineWidth=1.3; ctx.beginPath(); const a=Math.min(1,pi/0.6);
+       ctx.moveTo(X(x),AX.ax); ctx.lineTo(X(x),AX.ax+(Y(y)-AX.ax)*a); if(pi>0.3){ ctx.moveTo(AX.ay,Y(y)); ctx.lineTo(AX.ay+(X(x)-AX.ay)*Math.min(1,(pi-0.3)/0.6),Y(y)); } ctx.stroke(); ctx.restore(); }
+     if(pi>=0.85){ dot(x,y,col,o.open); if(o.l) hand(o.l[i]||'',X(x)+(o.lx||10),Y(y)-(o.ly||14),col,13,'left',true); } else if(pi<1) tip=[X(x),AX.ax+(Y(y)-AX.ax)*Math.min(1,pi/0.6)]; } }},
+ fn:{d:o=>o.dur||2.6, draw(o,p){ const f=F(o.f); const a=Math.max(o.d?o.d[0]:AX.x0-1, AX.x0-0.5), b=Math.min(o.d?o.d[1]:AX.x1+1, AX.x1+0.5);
+   const xe=a+(b-a)*p; ctx.save(); ctx.beginPath(); ctx.rect(AX.left-AX.s*0.4,AX.top-AX.s*0.8,AX.gw+AX.s*0.8,AX.gh+AX.s*1.3); ctx.clip();
+   ctx.strokeStyle=o.c||'#C0392B'; ctx.lineWidth=o.w||2.6; if(o.dash) ctx.setLineDash([7,5]); if(o.ghost){ctx.strokeStyle='#9aa6b8'; ctx.lineWidth=1.8; ctx.setLineDash([6,5]);}
+   ctx.beginPath(); let st=false; const N=1200; for(let i=0;i<=N;i++){ const x=a+(xe-a)*i/N; let y=f(x); if(!isFinite(y)){st=false;continue;}
+     if(o.int&&Math.abs(x-Math.round(x))>1e-6) continue; const yy=Y(y); if(yy<-2000||yy>3000){st=false;continue;} if(!st){ctx.moveTo(X(x),yy);st=true;} else ctx.lineTo(X(x),yy);} ctx.stroke(); ctx.restore();
+   if(p<1){ const y=f(xe); if(isFinite(y)) tip=[X(xe),Y(y)]; }
+   if(o.e&&p>0){ if(o.d&&o.e[0]) dot(o.d[0],f(o.d[0]),o.c||'#C0392B',o.e[0]==='o'); if(p>=1&&o.d&&o.e[1]) dot(o.d[1],f(o.d[1]),o.c||'#C0392B',o.e[1]==='o'); }
+   if(o.l&&p>=1){ let lp=o.lp||[b-0.3,f(b-0.3)]; ctx.save(); ctx.font='15px '+HAND; const lw=(o.la==='right'||o.la==='center')?0:radW(String(o.l)); ctx.restore(); if(!isFinite(lp[1])||X(lp[0])<8||X(lp[0])+lw>W-6||X(lp[0])>W-30||Y(lp[1])<12||Y(lp[1])>H-12||(!o.lp&&(Y(lp[1])<AX.top-AX.s*0.3||Y(lp[1])>AX.top+AX.gh+AX.s*0.3))||(o.lp&&!o.lpk&&!(isFinite(f(lp[0]))&&Math.abs(Y(lp[1])-Y(f(lp[0])))<85))){ const xa=Math.max(a,AX.x0), xz=Math.min(b,AX.x1-(AX.x1-AX.x0)*0.06,(W-8-lw-AX.ox)/AX.px), hy=(AX.y1-AX.y0)*0.05; for(let k=0;k<=300;k++){ const xx=xz-(xz-xa)*k/300; const yy=f(xx); if(isFinite(yy)&&yy<=AX.y1-hy&&yy>=AX.y0+hy){ lp=[xx,yy]; break; } } } hand(o.l,X(lp[0]),Y(lp[1]),o.c||'#C0392B',15,o.la||'left',true); } }},
+ dots:{d:o=>0.25*o.p.length+0.3, draw(o,p){ const n=Math.floor(o.p.length*Math.min(1,p*1.1)); for(let i=0;i<n;i++) dot(o.p[i][0],o.p[i][1],o.c||'#C0392B',false,o.r||3.5); }},
+ vec:{d:o=>1.4, draw(o,p){ const [x1,y1]=o.a,[x2,y2]=o.b; const c=o.c||'#7b2cbf'; line(X(x1),Y(y1),X(x2),Y(y2),p,c,2.4,[]);
+   if(p>=1){ arrowHead(X(x2),Y(y2),Math.atan2(Y(y2)-Y(y1),X(x2)-X(x1)),c,11); if(o.t) hand(o.t,(X(x1)+X(x2))/2+(o.tx||0),(Y(y1)+Y(y2))/2+(o.ty!=null?o.ty:-14),c,14,'center',true); } }},
+ pt:{d:o=>0.8, draw(o,p){ if(p<0.3) return; dot(o.p[0],o.p[1],o.c||'#1F5FA8',o.open); if(o.t&&p>0.6){ const dx=o.dx!=null?o.dx:10; let dy=o.dy!=null?o.dy:-16; if(Math.abs(o.p[1])<1e-9&&AX.y0<=0&&AX.y1>=0&&!AX.nox&&dy>0&&dy<34) dy=-16; hand(o.t,X(o.p[0])+dx,Y(o.p[1])+dy,o.c||'#1F5FA8',14,dx<0?'right':'left',true);} }},
+ yr:{d:o=>1.4, draw(o,p){ const c=o.c||'#2E8B57', x=AX.ay-(o.off||9); const a=Y(o.a), b=o.b==null?AX.top-AX.s*0.6:Y(o.b); ctx.save(); ctx.globalAlpha=.85; line(x,a,x,b,p,c,6); ctx.restore();
+   if(p>0) dot2(x,a,c,o.oa); if(p>=1&&o.b!=null) dot2(x,b,c,o.ob); if(p>=1&&o.t) hand(o.t,x-10,(a+b)/2,c,14,'right',true); }},
+ xr:{d:o=>1.4, draw(o,p){ const c=o.c||'#D4780B', y=AX.ax+(o.off||9); const a=o.a==null?AX.left-AX.s*0.3:X(o.a), b=o.b==null?AX.left+AX.gw+AX.s*0.3:X(o.b); ctx.save(); ctx.globalAlpha=.85; line(a,y,b,y,p,c,6); ctx.restore();
+   if(p>=1&&o.t) hand(o.t,(a+b)/2,y+(o.ty||20),c,13,'center',true); }},
+ lbl:{d:o=>0.7, draw(o,p){ if(p<0.2) return; ctx.globalAlpha=Math.min(1,p*1.5); hand(o.t,X(o.p[0]),Y(o.p[1]),o.c||'#1d2433',o.s||15,o.a||'center',true); ctx.globalAlpha=1; }},
+ seg:{d:o=>1, draw(o,p){ line(X(o.a[0]),Y(o.a[1]),X(o.b[0]),Y(o.b[1]),p,o.c||'#1F5FA8',o.w||2,o.dash?[5,4]:null); }},
+ note:{d:o=>Math.max(1.2,(o.t.length)*0.035), draw(o,p,ctxs){ ctxs.notes.push([o,p]); }},
+ tnote:{d:o=>Math.max(1.0,(o.t.length)*0.03), draw(o,p,ctxs){ ctxs.tnotes.push([o,p]); }},
+ wait:{d:o=>o.s||1, draw(){}},
+ part:{d:o=>2.4, draw(o,p,ctxs){ ctxs.part=[o,p]; }},
+ clr:{d:o=>0.01, draw(){}}
+};
+function dot(x,y,col,open,r){ ctx.save(); ctx.beginPath(); ctx.arc(X(x),Y(y),r||5,0,7); if(open){ctx.fillStyle='#fdfdfb';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=col;ctx.stroke();} else {ctx.fillStyle=col;ctx.fill();} ctx.restore(); }
+function dot2(x,y,col,open){ ctx.save(); ctx.beginPath(); ctx.arc(x,y,4.5,0,7); if(open){ctx.fillStyle='#fdfdfb';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=col;ctx.stroke();} else {ctx.fillStyle=col;ctx.fill();} ctx.restore(); }
+function tick(x,y,unit){ const col=unit?'#C0392B':'#1d2433';
+  if(y===0){ const xx=X(x); ctx.strokeStyle=col; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(xx,AX.ax-5); ctx.lineTo(xx,AX.ax+5); ctx.stroke(); hand(fmt(x),xx,AX.ax+16,col,unit?14:12); }
+  else { const yy=Y(y); ctx.strokeStyle=col; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(AX.ay-5,yy); ctx.lineTo(AX.ay+5,yy); ctx.stroke(); hand(fmt(y),AX.ay-9,yy,col,unit?14:12,'right'); } }
+function wrapT(t,maxw,font){ ctx.font=font; const w=t.split(' '); const L=[]; let c=''; for(const x of w){ const tt=c?c+' '+x:x; if(radW(tt)>maxw&&c){L.push(c);c=x;} else c=tt; } if(c) L.push(c); return L; }
+function banner(o,p){ const a=Math.min(1,p*3); ctx.save(); ctx.globalAlpha=a;
+  const bw=W-120, desc=(o.t||'').replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+  const df='19px "Segoe UI",Calibri,Arial,sans-serif'; const lines=desc?wrapT(desc,bw-60,df):[]; const bh=150+lines.length*28; const bx=60, by=(H-bh)/2;
+  ctx.fillStyle='#fff8ec'; ctx.strokeStyle='#D4780B'; ctx.lineWidth=3; ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(bx,by,bw,bh,14); else ctx.rect(bx,by,bw,bh); ctx.fill(); ctx.stroke();
+  ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='#5b6475'; ctx.font='18px "Segoe UI",Calibri,Arial,sans-serif'; ctx.fillText(o.first?'Először ez következik:':'Most ez következik:',W/2,by+34);
+  ctx.fillStyle='#D4780B'; ctx.font='bold 40px "Segoe UI",Calibri,Arial,sans-serif'; radFill(o.l,W/2,by+82);
+  ctx.fillStyle='#1d2433'; ctx.font=df; lines.forEach((l,i)=>radFill(l,W/2,by+128+i*28)); ctx.restore(); }
+function tag(t){ ctx.save(); ctx.font='bold 17px "Segoe UI",Calibri,Arial,sans-serif'; const w=radW(t)+18; ctx.fillStyle='#fff8ec'; ctx.strokeStyle='#D4780B'; ctx.lineWidth=2;
+  ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(W-w-10,8,w,28,8); else ctx.rect(W-w-10,8,w,28); ctx.fill(); ctx.stroke(); ctx.fillStyle='#D4780B'; ctx.textAlign='left'; ctx.textBaseline='middle'; radFill(t,W-w-1,22); ctx.restore(); }
+// ----- timeline -----
+const SLOW=2; let PL=null; const STEPS=SPEC.steps.map(s=>{ let t=0; const pp=s.o.find(o=>o.k==='part'); if(pp) PL=pp.l; const PS=pp?(pp.s||pp.l):null; const ops=s.o.map(o=>{ const d=(OPS[o.k].d(o))*(o.sp||1)*SLOW; const r={o,t0:t,d}; t+=d; return r;}); return {cap:s.c,ops,T:t,pl:PL,ps:!!pp,sh:PS}; });
+let cur=0, t=0, playing=false, speed=1, last=null;
+let ARCH=[];
+function opsUntil(si){ // returns ops to draw with progress, honoring clr and part
+  const list=[]; ARCH=[]; let curPL=null; for(let i=0;i<=si;i++){ for(const r of STEPS[i].ops){ const p=i<si?1:Math.max(0,Math.min(1,(t-r.t0)/r.d+1e-6));
+      if(r.o.k==='part'&&p>0){ const nts=list.filter(x=>x[0].k==='note'&&x[1]>0).map(x=>x[0]); if(nts.length) ARCH.push([curPL,nts]); if(r.o.keep){ for(let j=list.length-1;j>=0;j--) if(['note','tnote','part','tbl','kt'].includes(list[j][0].k)) list.splice(j,1); } else list.length=0; curPL=r.o.l; list.push([r.o,p,i<si,i]); continue; }
+      if(r.o.k==='clr'&&p>0){ for(let j=list.length-1;j>=0;j--) if(!['note','tnote','kt'].includes(list[j][0].k)&&!(r.o.keep&&list[j][0].k==='axes')) list.splice(j,1); continue;} list.push([r.o,p,i<si,i]); } } list.curPL=curPL; return list; }
+function draw(){ tip=null; const list=opsUntil(cur); AX=null; for(const [o,p] of list) if(o.k==='axes'){ setAxes(o); }
+  paper(); const ctxs={tables:[],notes:[],tnotes:[],part:null};
+  for(const [o,p,old] of list){ if(o.k==='axes'&&!AX) continue; if(!AX&&!['note','tnote','tbl','wait','clr','part','kt'].includes(o.k)) continue; OLD=old; OPS[o.k].draw(o,p,ctxs); }
+  // text notes on canvas (for tasks without graph)
+  if(!AX&&!ctxs.tnotes.length&&ctxs.notes.length) ctxs.tnotes=ctxs.notes.map(([o,p])=>[Object.assign({},o,{s:18}),p]);
+  if(ctxs.tnotes.length){ let y=46; const lh=SPEC.lh||36; for(const [o,p] of ctxs.tnotes){ if(p<=0) continue; const tt=o.t.replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&'); const n=p>=0.995?tt.length:Math.floor(tt.length*p); const s=tt.slice(0,n);
+      hand(s,(o.i||0)*28+46,y,o.c||(o.ok?'#1d6b3c':'#24407a'),o.s||19,'left'); if(p<1){ ctx.font=(o.s||19)+'px '+HAND; tip=[(o.i||0)*28+46+radW(s)+4,y+6]; } y+=o.gap||lh; } }
+  if(tip) pencil(tip[0]+4,tip[1]-4);
+  if(list.curPL){ const ownStep=ctxs.part&&STEPS[cur].ps; if(ownStep){ banner(ctxs.part[0],ctxs.part[1]); } else tag(list.curPL); }
+  // side panel
+  const tb=document.getElementById('tbls'); let html='';
+  for(const [o,p] of ctxs.tables){ const cols=o.r[0].length; const fr=1+(o.from||0); const shown=p>=1?cols:Math.floor(fr+(cols-fr)*p);
+    html+='<table>'+o.r.map((row,ri)=>'<tr>'+row.map((c,ci)=>ci===0?`<th>${c}</th>`:`<td class="${ci<shown?'':'empty'}">${c}</td>`).join('')+'</tr>').join('')+'</table>'; }
+  tb.innerHTML=R(html);
+  { const val={},nw={},mk={}; for(const [o,p,old] of (ctxs.kt||[])){ if(p<=0.15) continue; for(const k in (o.s||{})){ val[k]=o.s[k]; nw[k]=!old; } for(const k of (o.m||[])){ mk[k]=1; nw[k]=!old; } }
+    document.querySelectorAll('.ktab td[data-k]').forEach(c=>{ const k=c.dataset.k; c.innerHTML=R(val[k]!=null?val[k]:(c.dataset.d||'')); c.classList.toggle('done',val[k]!=null); c.classList.toggle('mk',!!mk[k]); c.classList.toggle('nw',!!nw[k]); }); }
+  const nb=document.getElementById('nb'); let nh=''; /* csak az aktuális alfeladat látszik */
+  const curN=ctxs.notes.filter(([o,p])=>p>0); if(curN.length&&list.curPL) nh+=`<li class="ph">${list.curPL}</li>`;
+  nh+=curN.map(([o,p])=>{ const n=(p>=0.995?o.t.length:Math.floor(o.t.length*p)); return `<li class="${o.ok?'ok':''}">${o.t.slice(0,n)}</li>`; }).join(''); nb.innerHTML=R(nh);
+  document.getElementById('nbh').style.display=nh?'':'none';
+  document.getElementById('capn').innerHTML=R((STEPS[cur].pl?STEPS[cur].pl+' · ':'')+(cur+1)+'. lépés (összesen '+STEPS.length+')'); document.getElementById('capt').innerHTML=R(STEPS[cur].cap);
+  [...document.querySelectorAll('.bar div')].forEach((d,i)=>d.className=(i<cur?'done':(i===cur?'cur':''))+(STEPS[i].ps&&i>0?' ps':''));
+  document.getElementById('prev').disabled=cur===0; document.getElementById('next').disabled=cur===STEPS.length-1; }
+function frame(ts){ if(!playing){last=null;return;} if(last==null) last=ts; const dt=(ts-last)/1000*speed; last=ts; t+=dt;
+  if(t>=STEPS[cur].T+1.8){ if(document.getElementById('cont').checked&&cur<STEPS.length-1){ cur++; t=0; } else { t=STEPS[cur].T; playing=false; setBtn(); draw(); return; } }
+  draw(); requestAnimationFrame(frame); }
+function setBtn(){ document.getElementById('play').textContent=playing?'⏸ Szünet':'▶ Lejátszás'; }
+function go(i,run){ cur=Math.max(0,Math.min(STEPS.length-1,i)); t=run?0:STEPS[cur].T; draw(); if(run&&!playing){playing=true;setBtn();requestAnimationFrame(frame);} }
+function goStep(i,run){ go(i,run); }
+document.getElementById('play').onclick=()=>{ if(playing){playing=false;setBtn();return;} if(t>=STEPS[cur].T){ if(cur<STEPS.length-1&&t>0){cur++;} t=0; } playing=true; setBtn(); requestAnimationFrame(frame); };
+document.getElementById('next').onclick=()=>{ playing=false; setBtn(); go(cur+1,true); };
+document.getElementById('prev').onclick=()=>{ playing=false; setBtn(); go(cur-1,false); };
+document.getElementById('again').onclick=()=>{ playing=false; cur=0; t=0; draw(); playing=true; setBtn(); requestAnimationFrame(frame); };
+document.getElementById('spd').onchange=e=>speed=parseFloat(e.target.value);
+const bar=document.getElementById('bar'); STEPS.forEach((s,i)=>{ const d=document.createElement('div'); d.title=(s.pl&&!/[⦃⦗√]/.test(s.pl)?s.pl+' – ':'')+(i+1)+'. lépés'; if(s.ps){ const sp=document.createElement('span'); sp.textContent=s.sh; d.appendChild(sp); d.classList.add('ps'); } d.onclick=()=>{playing=false;setBtn();go(i,true);}; bar.appendChild(d); });
+cur=0; t=0; draw();
+document.querySelectorAll('.task, header h1').forEach(e=>{ e.innerHTML=R(e.innerHTML); });
+</script>
+</body>
+</html>
